@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman E-Sports — Tournament Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 82px 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #06030c;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    #loginView {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at top, #2b0f54 0%, #06030c 70%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #16082b;
+      border: 1px solid #5b21b6;
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .login-logo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid #7c3aed;
+      overflow: hidden;
+      background: #0d051a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .login-title {
+      font-size: 21px;
+      font-weight: 900;
+      margin: 0 0 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: #c4b5fd;
+      margin: 0 0 18px;
+    }
+
+    .mobile-btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #7c3aed;
+      border-radius: 12px;
+      background: #4c1d95;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .mobile-btn:active {
+      transform: scale(0.97);
+      background: #5b21b6;
+    }
+
+    .or-line {
+      display: flex;
+      align-items: center;
+      margin: 16px 0 14px;
+      color: #a78bfa;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .or-line::before,
+    .or-line::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #3b176e;
+    }
+
+    .or-line span {
+      padding: 0 10px;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .google-btn:active {
+      transform: scale(0.97);
+      background: #ede9fe;
+    }
+
+    .google-btn:disabled {
+      opacity: 0.7;
+      transform: none;
+    }
+
+    #loginMsg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #220b42;
+      border: 1px solid #5b21b6;
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      text-align: left;
+    }
+
+    #appView {
+      display: none;
+    }
+
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .screen-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #7c3aed;
+      background: #220b42;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .screen-back-btn:active {
+      transform: scale(0.94);
+      background: #4c1d95;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #7c3aed;
+      object-fit: cover;
+      background: #1a0d33;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.15;
+    }
+
+    .user-tag {
+      font-size: 11px;
+      color: #c4b5fd;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .wallet-pill {
+      background: #4c1d95;
+      border: 1px solid #7c3aed;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .wallet-pill:active {
+      transform: scale(0.96);
+      background: #5b21b6;
+    }
+
+    .notice-bar {
+      background: #220b42;
+      border: 1px solid #4c1d95;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 14px 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-sub {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin: 0 0 10px;
+    }
+
+    .live-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .banner-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #4c1d95;
+      background: #17092e;
+      min-height: 128px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .banner-card:active {
+      transform: scale(0.97);
+    }
+
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .banner-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 5, 30, 0.2) 0%, rgba(14, 5, 30, 0.88) 100%);
+      z-index: 1;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-title {
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+
+    .banner-sub {
+      font-size: 11px;
+      color: #ddd6fe;
+      margin-top: 4px;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .quick-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.94);
+    }
+
+    .quick-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 6px;
+      border-radius: 14px;
+      background: #5b21b6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .quick-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e4e4e7;
+    }
+
+    .fairplay-tag {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .fairplay-tag:active {
+      transform: scale(0.96);
+    }
+
+    .play-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    #matchesPageView {
+      display: none;
+      margin-top: 12px;
+      background: #140826;
+      border: 1px solid #7c3aed;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .matches-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .match-mode-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .match-mode-card {
+      background: #1c0b38;
+      border: 1px solid #4c1d95;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+
+    .match-mode-card:active {
+      transform: scale(0.98);
+      border-color: #a78bfa;
+    }
+
+    .match-mode-card.selected {
+      border-color: #c084fc;
+      background: #28104d;
+    }
+
+    .mode-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mode-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #7c3aed;
+      flex-shrink: 0;
+    }
+
+    .mode-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .mode-sub {
+      font-size: 11px;
+      color: #c4b5fd;
+      margin-top: 2px;
+    }
+
+    .mode-tag,
+    .view-btn {
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #6d28d9;
+      color: #ede9fe;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .view-btn:active {
+      transform: scale(0.95);
+      background: #7c3aed;
+    }
+
+    #roomDetailPageView {
+      display: none;
+      margin-top: 12px;
+      background: #0d041c;
+      border: 1px solid #7c3aed;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .room-detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .room-time-banner {
+      background: #1b0a36;
+      border: 1px solid #4c1d95;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .room-detail-box {
+      margin-top: 12px;
+      background: #0d041c;
+      border: 1px solid #7c3aed;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .room-pill-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .room-mini-box {
+      background: #1a0933;
+      border: 1px solid #4c1d95;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .room-mini-label {
+      font-size: 10px;
+      color: #c4b5fd;
+      font-weight: 700;
+    }
+
+    .room-mini-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .small-btn {
+      background: #5b21b6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn.dark {
+      background: #2b0f54;
+      border: 1px solid #5b21b6;
+    }
+
+    .small-btn.green {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    #myContestsView {
+      display: none;
+      margin-top: 12px;
+      background: #140826;
+      border: 1px solid #7c3aed;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .contest-empty-box {
+      background: #1b0a36;
+      border: 1px dashed #6d28d9;
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .contest-joined-card {
+      background: #1c0b38;
+      border: 1px solid #5b21b6;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .contest-box {
+      background: #1b0a36;
+      border: 1px solid #4c1d95;
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+
+    .contest-box:active {
+      transform: scale(0.96);
+      border-color: #a78bfa;
+    }
+
+    .contest-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .contest-label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .share-btn {
+      background: #4c1d95;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .wa-btn {
+      background: #16a34a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 16px 0 6px;
+      font-size: 22px;
+    }
+
+    .social-row span {
+      cursor: pointer;
+    }
+
+    .action-panel {
+      margin-top: 14px;
+      background: #140826;
+      border: 1px solid #6d28d9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #ede9fe;
+    }
+
+    .logout-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #dc2626;
+      border-radius: 10px;
+      background: #450a0a;
+      color: #fecaca;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .logout-btn:active {
+      transform: scale(0.98);
+      background: #7f1d1d;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #2b0f54;
+      border-top: 1px solid #5b21b6;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 10px;
+      z-index: 20;
+      max-width: 480px;
+      margin: 0 auto;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: #ddd6fe;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background: #4c1d95;
+      border-radius: 12px;
+      padding: 4px 2px;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loginView">
+    <div class="login-card">
+      <div class="login-logo">
+        <img
+          id="loginLogoImg"
+          src="logo.png"
+          alt="Logo"
+          onerror="this.src='https://placehold.co/120/5b21b6/ffffff?text=AE'"
+        />
+      </div>
+      <h1 class="login-title">Aman E-Sports</h1>
+      <p class="login-sub">Sign in to enter tournaments</p>
+
+      <button class="mobile-btn" onclick="handleMobileClick()">Continue with Mobile Number</button>
+
+      <div class="or-line"><span>OR</span></div>
+
+      <button id="googleLoginBtn" class="google-btn" onclick="handleGoogleLogin()">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path
+            fill="#EA4335"
+            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+          />
+          <path
+            fill="#4285F4"
+            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+          />
+          <path
+            fill="#34A853"
+            d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+          />
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div id="loginMsg"></div>
+    </div>
+  </div>
+
+  <div id="appView">
+    <div class="app-wrap">
+      <div class="top-bar">
+        <div class="top-left-group">
+          <button
+            id="screenBackBtn"
+            class="screen-back-btn"
+            type="button"
+            aria-label="Back"
+            title="Back"
+            onclick="handleArrowBack()"
+          >←</button>
+          <div class="profile-box" onclick="openProfilePage()">
+            <img
+              id="topAvatarImg"
+              src="logo.png"
+              alt="Logo"
+              class="avatar"
+              onerror="this.src='https://placehold.co/88/5b21b6/ffffff?text=AE'"
+            />
+            <div>
+              <div id="topUserName" class="user-name">amanyt9999</div>
+              <div id="topBrandTag" class="user-tag">AMAN E-SPORTS</div>
+            </div>
+          </div>
+        </div>
+        <div class="wallet-pill" onclick="triggerAction('Wallet Balance: ₹14.00 — Tap + to add')">
+          <span>👛 <span id="walletBal">14.00</span></span>
+          <span onclick="event.stopPropagation(); addDemoCoins()">| +</span>
+        </div>
+      </div>
+
+      <div
+        class="notice-bar"
+        onclick="triggerAction('AMAN E-SPORTS — TERMS & RULES: FairPlay mandatory. No hacks or teaming.')"
+      >
+        📢 AMAN E-SPORTS — TERMS &amp; RULES • FAIRPLAY ACTIVE
+      </div>
+
+      <div id="tab-home">
+        <div class="sec-title">IMPORTANT <span style="color:#ef4444;">●</span></div>
+        <div class="sec-sub">Updates and Alerts</div>
+
+        <div class="grid-2">
+          <div
+            class="banner-card"
+            onclick="triggerAction('Alerts: Room ID & Password posted before match start.')"
+          >
+            <img
+              id="img-alert"
+              src="alert-banner.png"
+              alt="Alerts"
+              class="banner-bg"
+              onerror="this.src='logo.png'"
+            />
+            <div class="banner-content">
+              <div id="label-alert" class="banner-title">ALERTS</div>
+              <div class="banner-sub">Match &amp; Room Updates</div>
+            </div>
+          </div>
+          <div
+            class="banner-card"
+            onclick="openConfiguredLink('whatsapp', 'WhatsApp Channel: Join official updates channel.')"
+          >
+            <img
+              id="img-wa"
+              src="wa-banner.png"
+              alt="WhatsApp"
+              class="banner-bg"
+              onerror="this.src='logo.png'"
+            />
+            <div class="banner-content">
+              <div id="label-wa" class="banner-title">JOIN OUR WHATSAPP</div>
+              <div class="banner-sub">Official Channel</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button
+            class="quick-btn"
+            onclick="openConfiguredLink('support', 'Support: 24x7 Tournament Helpdesk ready.')"
+          >
+            <div class="quick-icon">🎧</div>
+            <div class="quick-label">Support</div>
+          </button>
+          <button
+            class="quick-btn"
+            onclick="openConfiguredLink('whatsapp', 'WhatsApp: Opening WhatsApp community...')"
+          >
+            <div class="quick-icon">💬</div>
+            <div class="quick-label">WhatsApp</div>
+          </button>
+          <button
+            class="quick-btn"
+            onclick="openConfiguredLink('youtube', 'YouTube: Opening official match stream...')"
+          >
+            <div class="quick-icon">▶️</div>
+            <div class="quick-label">YouTube</div>
+          </button>
+          <button
+            class="quick-btn"
+            onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[3])"
+          >
+            <div class="quick-icon">👛</div>
+            <div class="quick-label">My Wallet</div>
+          </button>
+        </div>
+
+        <div class="sec-title">EXCLUSIVE <span class="live-badge">LIVE</span></div>
+        <div class="sec-sub">Big Winnings For All</div>
+
+        <div class="grid-2">
+          <div>
+            <span class="fairplay-tag" onclick="openMatchesPage('classic_squad_1v1', 'custom')">✓ FairPlay : ON</span>
+            <div
+              class="banner-card"
+              onclick="openMatchesPage('classic_squad_1v1', 'custom')"
+            >
+              <img
+                id="img-ff"
+                src="ff-match.png"
+                alt="Matches"
+                class="banner-bg"
+                onerror="this.src='logo.png'"
+              />
+              <div class="banner-content">
+                <div id="label-ff" class="banner-title">CUSTOM MATCHES</div>
+                <span class="play-pill">PLAY ▶</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="fairplay-tag" onclick="openMatchesPage('classic_squad_1v1_only_hs', 'headshot')">✓ FairPlay : ON</span>
+            <div
+              class="banner-card"
+              onclick="openMatchesPage('classic_squad_1v1_only_hs', 'headshot')"
+            >
+              <img
+                id="img-freematch"
+                src="free-match.png"
+                alt="Headshot & Squad"
+                class="banner-bg"
+                onerror="this.src='logo.png'"
+              />
+              <div class="banner-content">
+                <div id="label-freematch" class="banner-title">HEADSHOT &amp; SQUAD</div>
+                <span class="play-pill">PLAY ▶</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="matchesPageView">
+          <div class="matches-top-bar">
+            <div>
+              <div id="matchesSectionHeading" style="font-weight:900; font-size:16px;">CUSTOM &amp; CLASSIC MATCHES</div>
+              <div id="matchesSectionSub" style="font-size:11px; color:#c4b5fd;">
+                FairPlay ON • Tap VIEW on any match for Time, Room ID &amp; Password
+              </div>
+            </div>
+            <button class="small-btn dark" onclick="closeMatchesPage()">Close</button>
+          </div>
+
+          <div class="match-mode-list" id="matchModeList">
+            <div class="match-mode-card" data-category="custom" data-mode="classic_squad_1v1" onclick="openRoomDetailPage('classic_squad_1v1')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_1v1" src="ff-match.png" alt="Classic Squad 1v1" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 1v1</div>
+                  <div class="mode-sub" id="sub-classic_squad_1v1">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_1v1')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="classic_squad_2v2" onclick="openRoomDetailPage('classic_squad_2v2')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_2v2" src="ff-match.png" alt="Classic Squad 2v2" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 2v2</div>
+                  <div class="mode-sub" id="sub-classic_squad_2v2">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_2v2')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="classic_squad_4v4" onclick="openRoomDetailPage('classic_squad_4v4')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_4v4" src="ff-match.png" alt="Classic Squad 4v4" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 4v4</div>
+                  <div class="mode-sub" id="sub-classic_squad_4v4">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_4v4')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="lone_wolf_1v1" onclick="openRoomDetailPage('lone_wolf_1v1')">
+              <div class="mode-left">
+                <img id="card-img-lone_wolf_1v1" src="ff-match.png" alt="Lone Wolf 1v1" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Lone Wolf 1v1</div>
+                  <div class="mode-sub" id="sub-lone_wolf_1v1">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('lone_wolf_1v1')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="lone_wolf_2v2" onclick="openRoomDetailPage('lone_wolf_2v2')">
+              <div class="mode-left">
+                <img id="card-img-lone_wolf_2v2" src="ff-match.png" alt="Lone Wolf 2v2" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Lone Wolf 2v2</div>
+                  <div class="mode-sub" id="sub-lone_wolf_2v2">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('lone_wolf_2v2')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="battle_royale_solo" onclick="openRoomDetailPage('battle_royale_solo')">
+              <div class="mode-left">
+                <img id="card-img-battle_royale_solo" src="ff-match.png" alt="Battle Royale Solo" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Battle Royale Solo</div>
+                  <div class="mode-sub" id="sub-battle_royale_solo">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('battle_royale_solo')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="battle_royale_duo" onclick="openRoomDetailPage('battle_royale_duo')">
+              <div class="mode-left">
+                <img id="card-img-battle_royale_duo" src="ff-match.png" alt="Battle Royale Duo" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Battle Royale Duo</div>
+                  <div class="mode-sub" id="sub-battle_royale_duo">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('battle_royale_duo')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="custom" data-mode="battle_royale_squad" onclick="openRoomDetailPage('battle_royale_squad')">
+              <div class="mode-left">
+                <img id="card-img-battle_royale_squad" src="ff-match.png" alt="Battle Royale Squad" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Battle Royale Squad</div>
+                  <div class="mode-sub" id="sub-battle_royale_squad">FairPlay ON • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('battle_royale_squad')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="headshot" data-mode="classic_squad_1v1_only_hs" onclick="openRoomDetailPage('classic_squad_1v1_only_hs')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_1v1_only_hs" src="free-match.png" alt="Classic Squad 1v1 Only Headshot" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 1v1 Only Headshot</div>
+                  <div class="mode-sub" id="sub-classic_squad_1v1_only_hs">FairPlay ON • Only Headshot • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_1v1_only_hs')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="headshot" data-mode="classic_squad_2v2_only_hs" onclick="openRoomDetailPage('classic_squad_2v2_only_hs')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_2v2_only_hs" src="free-match.png" alt="Classic Squad 2v2 Only Headshot" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 2v2 Only Headshot</div>
+                  <div class="mode-sub" id="sub-classic_squad_2v2_only_hs">FairPlay ON • Only Headshot • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_2v2_only_hs')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="headshot" data-mode="classic_squad_4v4_only_hs" onclick="openRoomDetailPage('classic_squad_4v4_only_hs')">
+              <div class="mode-left">
+                <img id="card-img-classic_squad_4v4_only_hs" src="free-match.png" alt="Classic Squad 4v4 Only Headshot" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Classic Squad 4v4 Only Headshot</div>
+                  <div class="mode-sub" id="sub-classic_squad_4v4_only_hs">FairPlay ON • Only Headshot • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('classic_squad_4v4_only_hs')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="headshot" data-mode="lone_wolf_1v1_only_hs" onclick="openRoomDetailPage('lone_wolf_1v1_only_hs')">
+              <div class="mode-left">
+                <img id="card-img-lone_wolf_1v1_only_hs" src="free-match.png" alt="Lone Wolf 1v1 Only Headshot" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Lone Wolf 1v1 Only Headshot</div>
+                  <div class="mode-sub" id="sub-lone_wolf_1v1_only_hs">FairPlay ON • Only Headshot • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('lone_wolf_1v1_only_hs')">VIEW</button>
+            </div>
+
+            <div class="match-mode-card" data-category="headshot" data-mode="lone_wolf_2v2_only_hs" onclick="openRoomDetailPage('lone_wolf_2v2_only_hs')">
+              <div class="mode-left">
+                <img id="card-img-lone_wolf_2v2_only_hs" src="free-match.png" alt="Lone Wolf 2v2 Only Headshot" class="mode-thumb" onerror="this.src='logo.png'" />
+                <div>
+                  <div class="mode-name">Lone Wolf 2v2 Only Headshot</div>
+                  <div class="mode-sub" id="sub-lone_wolf_2v2_only_hs">FairPlay ON • Only Headshot • Time: Not set</div>
+                </div>
+              </div>
+              <button class="view-btn" type="button" onclick="event.stopPropagation(); openRoomDetailPage('lone_wolf_2v2_only_hs')">VIEW</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="roomDetailPageView">
+          <div class="room-detail-top">
+            <strong id="selectedModeHeading" style="font-size:16px; font-weight:900;">Classic Squad 1v1</strong>
+            <button class="small-btn dark" type="button" onclick="backToMatchesPage()">← Back</button>
+          </div>
+
+          <div id="selectedModeTime" class="room-time-banner">Time: Not set</div>
+
+          <div class="room-pill-row">
+            <div class="room-mini-box">
+              <div class="room-mini-label">ROOM ID</div>
+              <div id="selectedRoomId" class="room-mini-val">—</div>
+            </div>
+            <div class="room-mini-box">
+              <div class="room-mini-label">PASSWORD</div>
+              <div id="selectedRoomPass" class="room-mini-val">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="small-btn" type="button" onclick="copySelectedRoomId()">Copy Room ID</button>
+            <button class="small-btn dark" type="button" onclick="copySelectedPass()">Copy Password</button>
+            <button id="joinMatchBtn" class="small-btn green" type="button" onclick="joinCurrentMatch()">Join Match</button>
+          </div>
+        </div>
+
+        <div id="myContestsView">
+          <div class="matches-top-bar">
+            <div>
+              <div id="myContestsHeading" style="font-weight:900; font-size:16px;">UPCOMING MATCHES</div>
+              <div id="myContestsSub" style="font-size:11px; color:#c4b5fd;">
+                Auto-updates by match time (Upcoming → Ongoing → Completed after 30 min)
+              </div>
+            </div>
+            <button class="small-btn dark" type="button" onclick="closeMyContestsView()">Close</button>
+          </div>
+          <div id="myContestsList"></div>
+        </div>
+
+        <div class="sec-title">MY CONTESTS <span style="color:#ef4444;">✔</span></div>
+        <div class="sec-sub">Your Tournaments Journey</div>
+
+        <div class="grid-3">
+          <div
+            class="contest-box"
+            onclick="openContestBucket('upcoming')"
+          >
+            <div class="contest-icon">🕒</div>
+            <div class="contest-label">Upcoming</div>
+          </div>
+          <div
+            class="contest-box"
+            onclick="openContestBucket('ongoing')"
+          >
+            <div class="contest-icon">📡</div>
+            <div class="contest-label">Ongoing</div>
+          </div>
+          <div
+            class="contest-box"
+            onclick="openContestBucket('completed')"
+          >
+            <div class="contest-icon">✔️</div>
+            <div class="contest-label">Completed</div>
+          </div>
+        </div>
+
+        <div class="share-row">
+          <button class="share-btn" onclick="shareApp(false)">❖ Share</button>
+          <button class="wa-btn" onclick="shareApp(true)">💬 Share on WhatsApp</button>
+        </div>
+
+        <div class="social-row">
+          <span onclick="openConfiguredLink('instagram', 'Instagram link clicked')">📷</span>
+          <span onclick="openConfiguredLink('telegram', 'Telegram link clicked')">✈️</span>
+          <span onclick="shareApp(true)">💬</span>
+        </div>
+      </div>
+
+      <div id="tab-offers" style="display:none;">
+        <div class="sec-title">OFFERS &amp; BONUS</div>
+        <div class="sec-sub">Instant tournament perks</div>
+        <div class="action-panel">First-match entry bonus &amp; referral rewards active on Aman E-Sports.</div>
+      </div>
+
+      <div id="tab-rank" style="display:none;">
+        <div class="sec-title">LEADERBOARD</div>
+        <div class="sec-sub">Top players by match points</div>
+        <div class="action-panel">#1 amanyt9999 — 120 pts<br />#2 PlayerX — 95 pts</div>
+      </div>
+
+      <div id="tab-wallet" style="display:none;">
+        <div class="sec-title">MY WALLET</div>
+        <div class="sec-sub">Current balance &amp; quick actions</div>
+        <div class="action-panel">
+          Balance: <strong id="walletDetail">₹14.00</strong><br /><br />
+          <button class="share-btn" onclick="addDemoCoins()">+ Add ₹10.00 (Demo)</button>
+        </div>
+      </div>
+
+      <div id="tab-profile" style="display:none;">
+        <div class="sec-title">PROFILE &amp; SETTINGS</div>
+        <div class="sec-sub">Account: <span id="profileSubUser">amanyt9999</span> (Aman E-Sports)</div>
+        <div class="action-panel">
+          App Mode: FairPlay Enabled<br />
+          Login Status: <strong id="profileLoginStatus">Google Signed In</strong>
+          <button class="logout-btn" type="button" onclick="handleLogout()">🚪 Logout</button>
+        </div>
+      </div>
+
+      <div id="actionBox" class="action-panel">
+        Ready — Tap FairPlay ON or any match card to open Matches.
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('offers', this)">
+        <span class="nav-icon">%</span>
+        <span>Offers</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('rank', this)">
+        <span class="nav-icon">📊</span>
+        <span>Rank</span>
+      </button>
+      <button class="nav-item active" onclick="switchTab('home', this)">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('wallet', this)">
+        <span class="nav-icon">👛</span>
+        <span>Wallet</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('profile', this)">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const PIC_SLOTS = ["logo", "alert", "wa", "ff", "freematch"];
+    const ROOMS_STORAGE_KEY = "supremex_match_rooms_v1";
+    const SESSION_STORAGE_KEY = "supremex_session_v1";
+    const JOINED_MATCHES_KEY = "supremex_joined_matches_v1";
+
+    const MODE_TITLES = {
+      classic_squad_1v1: "Classic Squad 1v1",
+      classic_squad_2v2: "Classic Squad 2v2",
+      classic_squad_4v4: "Classic Squad 4v4",
+      lone_wolf_1v1: "Lone Wolf 1v1",
+      lone_wolf_2v2: "Lone Wolf 2v2",
+      battle_royale_solo: "Battle Royale Solo",
+      battle_royale_duo: "Battle Royale Duo",
+      battle_royale_squad: "Battle Royale Squad",
+      classic_squad_1v1_only_hs: "Classic Squad 1v1 Only Headshot",
+      classic_squad_2v2_only_hs: "Classic Squad 2v2 Only Headshot",
+      classic_squad_4v4_only_hs: "Classic Squad 4v4 Only Headshot",
+      lone_wolf_1v1_only_hs: "Lone Wolf 1v1 Only Headshot",
+      lone_wolf_2v2_only_hs: "Lone Wolf 2v2 Only Headshot",
+    };
+
+    const MODE_CATEGORIES = {
+      classic_squad_1v1: "custom",
+      classic_squad_2v2: "custom",
+      classic_squad_4v4: "custom",
+      lone_wolf_1v1: "custom",
+      lone_wolf_2v2: "custom",
+      battle_royale_solo: "custom",
+      battle_royale_duo: "custom",
+      battle_royale_squad: "custom",
+      classic_squad_1v1_only_hs: "headshot",
+      classic_squad_2v2_only_hs: "headshot",
+      classic_squad_4v4_only_hs: "headshot",
+      lone_wolf_1v1_only_hs: "headshot",
+      lone_wolf_2v2_only_hs: "headshot",
+    };
+
+    let balance = 14.0;
+    let lockTimer = null;
+    let currentSelectedMode = "classic_squad_1v1";
+    let currentMatchCategory = "custom";
+    let currentContestBucket = "upcoming";
+    let currentUserName = "amanyt9999";
+    let currentActiveTab = "home";
+    let tabHistory = [];
+
+    /* --- यहाँ से Google Login फ़ेल-सेफ़ कोड शुरू होता है (let tabHistory के ठीक नीचे) --- */
+    let inMemorySession = null;
+
+    function saveSession(userObj) {
+      inMemorySession = userObj;
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userObj));
+      } catch (err) {}
+    }
+
+    function readSession() {
+      if (inMemorySession && inMemorySession.loggedIn) return inMemorySession;
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return inMemorySession;
+      }
+    }
+
+    function clearSession() {
+      inMemorySession = null;
+      try {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    function applySessionView(session) {
+      const loginView = document.getElementById("loginView");
+      const appView = document.getElementById("appView");
+      if (session && session.loggedIn) {
+        currentUserName = session.name || "amanyt9999";
+        const topName = document.getElementById("topUserName");
+        const subUser = document.getElementById("profileSubUser");
+        const statusEl = document.getElementById("profileLoginStatus");
+        if (topName) topName.textContent = currentUserName;
+        if (subUser) subUser.textContent = currentUserName;
+        if (statusEl) statusEl.textContent = session.provider || "Google Signed In";
+
+        if (loginView) loginView.style.display = "none";
+        if (appView) appView.style.display = "block";
+        try {
+          window.history.replaceState({ screen: "app" }, "", window.location.href);
+        } catch (err) {}
+        try {
+          refreshRoomsDisplay();
+        } catch (err) {}
+      } else {
+        if (appView) appView.style.display = "none";
+        if (loginView) loginView.style.display = "flex";
+      }
+    }
+
+    function handleMobileClick() {
+      const box = document.getElementById("loginMsg");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Currently is not available";
+      }
+    }
+
+    function handleGoogleLogin() {
+      const gBtn = document.getElementById("googleLoginBtn");
+      const box = document.getElementById("loginMsg");
+      if (gBtn) gBtn.disabled = true;
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Signing in with Google...";
+      }
+
+      const session = {
+        loggedIn: true,
+        provider: "Google Account",
+        name: "amanyt9999",
+      };
+      saveSession(session);
+      applySessionView(session);
+      if (gBtn) gBtn.disabled = false;
+      if (box) box.style.display = "none";
+      triggerAction("Logged in with Google — Welcome to Aman E-Sports.");
+    }
+    /* --- यहाँ Google Login फ़ेल-सेफ़ कोड समाप्त होता है --- */
+
+    function handleLogout() {
+      clearSession();
+      tabHistory = [];
+      currentActiveTab = "home";
+      const homeNav = document.querySelectorAll(".nav-item")[2];
+      switchTab("home", homeNav, false);
+      closeMatchesPage();
+      closeMyContestsView();
+      applySessionView(null);
+      const box = document.getElementById("loginMsg");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "You have been logged out.";
+      }
+    }
+
+    function triggerAction(message) {
+      if (lockTimer) clearTimeout(lockTimer);
+      const box = document.getElementById("actionBox");
+      if (box) box.textContent = "⚡ " + message;
+      lockTimer = setTimeout(() => {
+        lockTimer = null;
+      }, 100);
+    }
+
+    function getSavedLink(key) {
+      try {
+        return (localStorage.getItem("supremex_link_" + key) || "").trim();
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function openConfiguredLink(key, fallbackMsg) {
+      const url = getSavedLink(key);
+      if (url) {
+        triggerAction("Opening " + key + ": " + url);
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        triggerAction(fallbackMsg);
+      }
+    }
+
+    function applySlotImage(slotName, dataUrl) {
+      if (!dataUrl) return;
+      if (slotName === "logo") {
+        const l1 = document.getElementById("loginLogoImg");
+        const l2 = document.getElementById("topAvatarImg");
+        if (l1) l1.src = dataUrl;
+        if (l2) l2.src = dataUrl;
+      } else if (slotName === "alert") {
+        const img = document.getElementById("img-alert");
+        if (img) img.src = dataUrl;
+      } else if (slotName === "wa") {
+        const img = document.getElementById("img-wa");
+        if (img) img.src = dataUrl;
+      } else if (slotName === "ff") {
+        const img = document.getElementById("img-ff");
+        if (img) img.src = dataUrl;
+      } else if (slotName === "freematch") {
+        const img = document.getElementById("img-freematch");
+        if (img) img.src = dataUrl;
+      } else if (slotName && slotName.startsWith("mode-")) {
+        const modeKey = slotName.replace("mode-", "");
+        const cardImg = document.getElementById("card-img-" + modeKey);
+        if (cardImg) cardImg.src = dataUrl;
+      }
+    }
+
+    function restoreSavedPicsAndLabels() {
+      const allSlots = PIC_SLOTS.concat(Object.keys(MODE_TITLES).map((m) => "mode-" + m));
+      allSlots.forEach((slot) => {
+        try {
+          const savedPic = localStorage.getItem("supremex_pic_" + slot);
+          if (savedPic) applySlotImage(slot, savedPic);
+
+          const savedLabel = localStorage.getItem("supremex_label_" + slot);
+          if (savedLabel) {
+            if (slot === "logo") {
+              const tag = document.getElementById("topBrandTag");
+              if (tag) tag.textContent = savedLabel;
+            } else {
+              const lblEl = document.getElementById("label-" + slot);
+              if (lblEl) lblEl.textContent = savedLabel;
+            }
+          }
+        } catch (err) {}
+      });
+    }
+
+    function readAllRooms() {
+      try {
+        const raw = localStorage.getItem(ROOMS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function readJoinedMatches() {
+      try {
+        const raw = localStorage.getItem(JOINED_MATCHES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveJoinedMatches(obj) {
+      try {
+        localStorage.setItem(JOINED_MATCHES_KEY, JSON.stringify(obj));
+      } catch (err) {}
+    }
+
+    function parseMatchStartTimestamp(timeStr, joinedAtMs) {
+      const now = Date.now();
+      if (!timeStr || typeof timeStr !== "string") {
+        return (joinedAtMs || now) + 15 * 60 * 1000;
+      }
+      const trimmed = timeStr.trim();
+      const match12 = trimmed.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (match12) {
+        let hours = parseInt(match12[1], 10);
+        const mins = parseInt(match12[2], 10);
+        const period = match12[3].toUpperCase();
+        if (period === "PM" && hours < 12) hours += 12;
+        if (period === "AM" && hours === 12) hours = 0;
+
+        const baseDate = new Date(joinedAtMs || now);
+        const target = new Date(baseDate.getTime());
+        target.setHours(hours, mins, 0, 0);
+
+        if (joinedAtMs) {
+          const joinedDate = new Date(joinedAtMs);
+          if (target.getTime() < joinedDate.getTime() - 2 * 60 * 60 * 1000) {
+            target.setDate(target.getDate() + 1);
+          }
+        }
+        return target.getTime();
+      }
+      return (joinedAtMs || now) + 15 * 60 * 1000;
+    }
+
+    function getMatchBucket(entry, roomsObj) {
+      const rooms = roomsObj || readAllRooms();
+      const roomInfo = rooms[entry.modeKey] || {};
+      const startMs = entry.startTimeMs || parseMatchStartTimestamp(roomInfo.time || entry.time, entry.joinedAt);
+      const endMs = startMs + 30 * 60 * 1000;
+      const now = Date.now();
+
+      if (now < startMs) return "upcoming";
+      if (now >= startMs && now < endMs) return "ongoing";
+      return "completed";
+    }
+
+    function joinCurrentMatch() {
+      const modeKey = currentSelectedMode;
+      if (!MODE_TITLES[modeKey]) return;
+      const rooms = readAllRooms();
+      const roomInfo = rooms[modeKey] || {};
+      const joined = readJoinedMatches();
+      const now = Date.now();
+      const startTimeMs = parseMatchStartTimestamp(roomInfo.time || "", now);
+
+      joined[modeKey] = {
+        modeKey,
+        title: MODE_TITLES[modeKey],
+        time: roomInfo.time || "Not set",
+        roomId: roomInfo.roomId || "—",
+        password: roomInfo.password || "—",
+        joinedAt: now,
+        startTimeMs,
+      };
+      saveJoinedMatches(joined);
+      const bucket = getMatchBucket(joined[modeKey], rooms);
+      triggerAction(
+        "Joined " +
+          MODE_TITLES[modeKey] +
+          " — Added to " +
+          (bucket === "upcoming" ? "Upcoming" : bucket === "ongoing" ? "Ongoing" : "Completed")
+      );
+      if (document.getElementById("myContestsView").style.display === "block") {
+        renderContestBucket(currentContestBucket);
+      }
+    }
+
+    function renderContestBucket(bucket) {
+      const validBucket = ["upcoming", "ongoing", "completed"].includes(bucket) ? bucket : "upcoming";
+      currentContestBucket = validBucket;
+
+      const headingEl = document.getElementById("myContestsHeading");
+      const subEl = document.getElementById("myContestsSub");
+      const listEl = document.getElementById("myContestsList");
+
+      if (headingEl) {
+        headingEl.textContent =
+          validBucket === "upcoming"
+            ? "UPCOMING MATCHES"
+            : validBucket === "ongoing"
+            ? "ONGOING MATCHES"
+            : "COMPLETED MATCHES";
+      }
+      if (subEl) {
+        subEl.textContent =
+          validBucket === "upcoming"
+            ? "Joined matches waiting to start (by device time)"
+            : validBucket === "ongoing"
+            ? "Live matches currently running (30 min window)"
+            : "Finished matches (30 min after start time)";
+      }
+
+      const joined = readJoinedMatches();
+      const rooms = readAllRooms();
+      const items = Object.values(joined).filter(
+        (item) => MODE_TITLES[item.modeKey] && getMatchBucket(item, rooms) === validBucket
+      );
+
+      if (!items.length) {
+        const emptyText =
+          validBucket === "upcoming"
+            ? "No upcoming matches"
+            : validBucket === "ongoing"
+            ? "No ongoing matches"
+            : "No completed matches";
+        listEl.innerHTML = '<div class="contest-empty-box">' + emptyText + "</div>";
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((item) => {
+          const latestRoom = rooms[item.modeKey] || {};
+          const timeText = latestRoom.time || item.time || "Not set";
+          const roomText = latestRoom.roomId || item.roomId || "—";
+          const passText = latestRoom.password || item.password || "—";
+          return (
+            '<div class="contest-joined-card">' +
+            '<div>' +
+            '<div class="mode-name">' +
+            (MODE_TITLES[item.modeKey] || item.title) +
+            "</div>" +
+            '<div class="mode-sub">Time: ' +
+            timeText +
+            " • Room: " +
+            roomText +
+            " • Pass: " +
+            passText +
+            "</div>" +
+            "</div>" +
+            '<button class="view-btn" type="button" onclick="openRoomDetailPage(\'' +
+            item.modeKey +
+            "')\">VIEW</button>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    function openContestBucket(bucket) {
+      closeMatchesPage();
+      renderContestBucket(bucket);
+      const box = document.getElementById("myContestsView");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      triggerAction("Opened " + bucket.toUpperCase() + " contests");
+    }
+
+    function closeMyContestsView() {
+      document.getElementById("myContestsView").style.display = "none";
+    }
+
+    function applyCategoryFilter(category) {
+      const cat = category === "headshot" ? "headshot" : "custom";
+      currentMatchCategory = cat;
+      const headingEl = document.getElementById("matchesSectionHeading");
+      const subEl = document.getElementById("matchesSectionSub");
+      if (headingEl) {
+        headingEl.textContent = cat === "headshot" ? "ONLY HEADSHOT MATCHES" : "CUSTOM & CLASSIC MATCHES";
+      }
+      if (subEl) {
+        subEl.textContent =
+          cat === "headshot"
+            ? "FairPlay ON • Only Headshot Modes • Tap VIEW for Time, Room ID & Password"
+            : "FairPlay ON • Classic & BR Modes • Tap VIEW for Time, Room ID & Password";
+      }
+      document.querySelectorAll(".match-mode-card").forEach((card) => {
+        const cardCat = card.getAttribute("data-category");
+        card.style.display = cardCat === cat ? "flex" : "none";
+      });
+    }
+
+    function refreshRoomsDisplay() {
+      const rooms = readAllRooms();
+      Object.keys(MODE_TITLES).forEach((modeKey) => {
+        const item = rooms[modeKey] || {};
+        const subEl = document.getElementById("sub-" + modeKey);
+        if (subEl) {
+          const isHs = MODE_CATEGORIES[modeKey] === "headshot";
+          const prefix = isHs ? "FairPlay ON • Only Headshot • " : "FairPlay ON • ";
+          const timePart = item.time ? "Time: " + item.time : "Time: Not set";
+          const roomPart = item.roomId ? " • Room Ready" : "";
+          subEl.textContent = prefix + timePart + roomPart;
+        }
+      });
+      applyCategoryFilter(currentMatchCategory);
+      renderSelectedModeRoom(currentSelectedMode, rooms);
+      if (document.getElementById("myContestsView").style.display === "block") {
+        renderContestBucket(currentContestBucket);
+      }
+    }
+
+    function renderSelectedModeRoom(modeKey, roomsObj) {
+      const rooms = roomsObj || readAllRooms();
+      const item = rooms[modeKey] || {};
+      const title = MODE_TITLES[modeKey] || "Match";
+
+      document.querySelectorAll(".match-mode-card").forEach((card) => {
+        card.classList.toggle("selected", card.getAttribute("data-mode") === modeKey);
+      });
+
+      document.getElementById("selectedModeHeading").textContent = title;
+      document.getElementById("selectedModeTime").textContent =
+        item.time ? "Time: " + item.time : "Time: Not set";
+      document.getElementById("selectedRoomId").textContent = item.roomId || "—";
+      document.getElementById("selectedRoomPass").textContent = item.password || "—";
+    }
+
+    function openMatchesPage(initialMode, category) {
+      closeMyContestsView();
+      const resolvedCat = category || (initialMode && MODE_CATEGORIES[initialMode]) || currentMatchCategory;
+      applyCategoryFilter(resolvedCat);
+      if (initialMode && MODE_TITLES[initialMode] && MODE_CATEGORIES[initialMode] === resolvedCat) {
+        currentSelectedMode = initialMode;
+      } else {
+        const firstInCat = Object.keys(MODE_CATEGORIES).find((k) => MODE_CATEGORIES[k] === resolvedCat);
+        if (firstInCat) currentSelectedMode = firstInCat;
+      }
+      refreshRoomsDisplay();
+      document.getElementById("roomDetailPageView").style.display = "none";
+      const box = document.getElementById("matchesPageView");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      triggerAction(
+        "Opened " +
+          (resolvedCat === "headshot" ? "Only Headshot Matches" : "Custom & Classic Matches")
+      );
+    }
+
+    function closeMatchesPage() {
+      document.getElementById("matchesPageView").style.display = "none";
+      document.getElementById("roomDetailPageView").style.display = "none";
+    }
+
+    function backToMatchesPage() {
+      document.getElementById("roomDetailPageView").style.display = "none";
+      applyCategoryFilter(currentMatchCategory);
+      const box = document.getElementById("matchesPageView");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openRoomDetailPage(modeKey) {
+      if (!MODE_TITLES[modeKey]) return;
+      closeMyContestsView();
+      currentSelectedMode = modeKey;
+      if (MODE_CATEGORIES[modeKey]) {
+        currentMatchCategory = MODE_CATEGORIES[modeKey];
+      }
+      renderSelectedModeRoom(modeKey);
+      document.getElementById("matchesPageView").style.display = "none";
+      const detailBox = document.getElementById("roomDetailPageView");
+      detailBox.style.display = "block";
+      detailBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      triggerAction("Viewing room details for " + MODE_TITLES[modeKey]);
+    }
+
+    function copyTextSafe(text, doneMsg, emptyMsg) {
+      if (!text || text === "—") {
+        triggerAction(emptyMsg);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      triggerAction(doneMsg);
+    }
+
+    function copySelectedRoomId() {
+      const val = document.getElementById("selectedRoomId")?.textContent || "";
+      copyTextSafe(val, "Room ID copied: " + val, "Room ID not set yet.");
+    }
+
+    function copySelectedPass() {
+      const val = document.getElementById("selectedRoomPass")?.textContent || "";
+      copyTextSafe(val, "Password copied.", "Password not set yet.");
+    }
+
+    function addDemoCoins() {
+      balance += 10;
+      const formatted = balance.toFixed(2);
+      document.getElementById("walletBal").textContent = formatted;
+      const detail = document.getElementById("walletDetail");
+      if (detail) detail.textContent = "₹" + formatted;
+      triggerAction("Added ₹10.00 — New Balance: ₹" + formatted);
+    }
+
+    function shareApp(whatsappOnly) {
+      const customShareUrl = getSavedLink("share");
+      const text = customShareUrl
+        ? "Join Aman E-Sports Tournaments — Play & Win! " + customShareUrl
+        : "Join Aman E-Sports Tournaments — Play & Win!";
+      if (whatsappOnly && customShareUrl) {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      } else if (navigator.share && !whatsappOnly) {
+        navigator.share({ title: "Aman E-Sports", text, url: customShareUrl || undefined }).catch(() => {});
+      }
+      triggerAction(whatsappOnly ? "WhatsApp share ready: " + text : "Share ready: " + text);
+    }
+
+    function switchTab(tabName, el, recordHistory = true) {
+      const tabs = ["home", "offers", "rank", "wallet", "profile"];
+      if (!tabs.includes(tabName)) return;
+
+      if (recordHistory && currentActiveTab && currentActiveTab !== tabName) {
+        tabHistory.push(currentActiveTab);
+      }
+      currentActiveTab = tabName;
+
+      tabs.forEach((t) => {
+        const node = document.getElementById("tab-" + t);
+        if (node) node.style.display = t === tabName ? "block" : "none";
+      });
+
+      const navButtons = document.querySelectorAll(".nav-item");
+      navButtons.forEach((btn) => btn.classList.remove("active"));
+      if (el) {
+        el.classList.add("active");
+      } else {
+        const idx = tabs.indexOf(tabName);
+        if (idx >= 0 && navButtons[idx]) navButtons[idx].classList.add("active");
+      }
+      triggerAction("Switched to " + tabName.toUpperCase());
+    }
+
+    function openProfilePage() {
+      const profileNav = document.querySelectorAll(".nav-item")[4];
+      switchTab("profile", profileNav, true);
+    }
+
+    function handleArrowBack() {
+      const contestsBox = document.getElementById("myContestsView");
+      if (contestsBox && contestsBox.style.display === "block") {
+        closeMyContestsView();
+        triggerAction("Closed Contests view");
+        return;
+      }
+
+      const detailBox = document.getElementById("roomDetailPageView");
+      if (detailBox && detailBox.style.display === "block") {
+        backToMatchesPage();
+        triggerAction("Returned to " + (currentMatchCategory === "headshot" ? "ONLY HEADSHOT MATCHES" : "CUSTOM & CLASSIC MATCHES"));
+        return;
+      }
+
+      const matchesBox = document.getElementById("matchesPageView");
+      if (matchesBox && matchesBox.style.display === "block") {
+        closeMatchesPage();
+        triggerAction("Closed Matches list");
+        return;
+      }
+
+      if (tabHistory.length > 0) {
+        const prevTab = tabHistory.pop();
+        switchTab(prevTab, null, false);
+        triggerAction("Back to " + prevTab.toUpperCase());
+      } else if (currentActiveTab !== "home") {
+        switchTab("home", null, false);
+        triggerAction("Back to HOME");
+      } else {
+        triggerAction("Already on HOME");
+      }
+    }
+
+    setInterval(() => {
+      if (document.getElementById("myContestsView")?.style.display === "block") {
+        renderContestBucket(currentContestBucket);
+      }
+    }, 15000);
+
+    window.addEventListener("popstate", () => {
+      const session = readSession();
+      if (session && session.loggedIn) {
+        applySessionView(session);
+        handleArrowBack();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const gBtn = document.getElementById("googleLoginBtn");
+      if (gBtn) {
+        gBtn.addEventListener("click", handleGoogleLogin);
+      }
+      restoreSavedPicsAndLabels();
+      const session = readSession();
+      if (session && session.loggedIn) {
+        applySessionView(session);
+      } else {
+        refreshRoomsDisplay();
+      }
+    });
+
+    window.addEventListener("storage", () => {
+      restoreSavedPicsAndLabels();
+      const session = readSession();
+      if (session && session.loggedIn) {
+        applySessionView(session);
+      } else {
+        refreshRoomsDisplay();
+      }
+    });
+  </script>
+</body>
+</html>
